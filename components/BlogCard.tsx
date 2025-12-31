@@ -1,4 +1,5 @@
 import { ExternalLink, BookOpen } from "lucide-react";
+import Image from "next/image";
 
 interface BlogCardProps {
   title: string;
@@ -14,11 +15,8 @@ const BlogCard = ({ title, excerpt, url, index, image }: BlogCardProps) => {
   const delays = ["0s", "0.5s", "1s", "1.5s"];
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`blog-card block bg-card rounded-xl p-6 shadow-md border border-border/30 relative group ${
+    <div
+      className={`blog-card bg-card rounded-xl p-6 shadow-md border border-border/30 relative group ${
         rotations[index % 4]
       } hover:rotate-0`}
       style={{
@@ -46,9 +44,11 @@ const BlogCard = ({ title, excerpt, url, index, image }: BlogCardProps) => {
       {/* Image */}
       {image && (
         <div className="relative mb-4 overflow-hidden rounded-lg border-2 border-white shadow-inner">
-          <img
-            src={image}
+          <Image
+            src={`/${image}`}
             alt={title}
+            width={400}
+            height={128}
             className="w-full h-32 object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-primary/5 mix-blend-multiply" />
@@ -68,16 +68,18 @@ const BlogCard = ({ title, excerpt, url, index, image }: BlogCardProps) => {
           {excerpt}
         </p>
 
-        {/* Read more */}
-        <div className="flex items-center gap-2 text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-          <span>Read More</span>
-          <ExternalLink className="w-3 h-3" />
-        </div>
+        {/* Read more button */}
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <button className="inline-flex items-center gap-2 px-4 py-2 bg-foreground text-background text-sm font-medium rounded-md hover:bg-foreground/90 transition-colors">
+            <span>Read More</span>
+            <ExternalLink className="w-3 h-3" />
+          </button>
+        </a>
       </div>
 
       {/* Hover glow effect */}
       <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-    </a>
+    </div>
   );
 };
 
